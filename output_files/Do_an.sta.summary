@@ -1,0 +1,45 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'CLK'
+Slack : -3.744
+TNS   : -31.326
+
+Type  : Slow Model Hold 'CLK'
+Slack : 0.391
+TNS   : 0.000
+
+Type  : Slow Model Recovery 'CLK'
+Slack : -0.479
+TNS   : -3.808
+
+Type  : Slow Model Removal 'CLK'
+Slack : 1.055
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'CLK'
+Slack : -1.380
+TNS   : -19.380
+
+Type  : Fast Model Setup 'CLK'
+Slack : -1.057
+TNS   : -5.624
+
+Type  : Fast Model Hold 'CLK'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Recovery 'CLK'
+Slack : 0.197
+TNS   : 0.000
+
+Type  : Fast Model Removal 'CLK'
+Slack : 0.595
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'CLK'
+Slack : -1.380
+TNS   : -19.380
+
+------------------------------------------------------------

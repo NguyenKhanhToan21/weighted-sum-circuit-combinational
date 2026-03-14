@@ -1,0 +1,246 @@
+-- Copyright (C) 1991-2013 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files from any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+
+-- PROGRAM		"Quartus II 64-Bit"
+-- VERSION		"Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition"
+-- CREATED		"Wed Dec 24 16:30:53 2025"
+
+LIBRARY ieee;
+USE ieee.std_logic_1164.all; 
+
+LIBRARY work;
+
+ENTITY Multi_4bit_Signed IS 
+	PORT
+	(
+		A :  IN  STD_LOGIC_VECTOR(3 DOWNTO 0);
+		B :  IN  STD_LOGIC_VECTOR(3 DOWNTO 0);
+		M :  OUT  STD_LOGIC_VECTOR(7 DOWNTO 0)
+	);
+END Multi_4bit_Signed;
+
+ARCHITECTURE bdf_type OF Multi_4bit_Signed IS 
+
+COMPONENT ha
+	PORT(A : IN STD_LOGIC;
+		 B : IN STD_LOGIC;
+		 S : OUT STD_LOGIC;
+		 Carry : OUT STD_LOGIC
+	);
+END COMPONENT;
+
+COMPONENT fa
+	PORT(A : IN STD_LOGIC;
+		 B : IN STD_LOGIC;
+		 Cin : IN STD_LOGIC;
+		 S : OUT STD_LOGIC;
+		 Carry : OUT STD_LOGIC
+	);
+END COMPONENT;
+
+SIGNAL	C1 :  STD_LOGIC;
+SIGNAL	C10 :  STD_LOGIC;
+SIGNAL	C2 :  STD_LOGIC;
+SIGNAL	C3 :  STD_LOGIC;
+SIGNAL	C4 :  STD_LOGIC;
+SIGNAL	C5 :  STD_LOGIC;
+SIGNAL	C6 :  STD_LOGIC;
+SIGNAL	C7 :  STD_LOGIC;
+SIGNAL	C8 :  STD_LOGIC;
+SIGNAL	C9 :  STD_LOGIC;
+SIGNAL	M_ALTERA_SYNTHESIZED :  STD_LOGIC_VECTOR(7 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_0 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_1 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_2 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_3 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_4 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_5 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_6 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_7 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_8 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_9 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_10 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_11 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_12 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_13 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_14 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_15 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_16 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_17 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_18 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_19 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_20 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_21 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_22 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_23 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_24 :  STD_LOGIC;
+
+
+BEGIN 
+SYNTHESIZED_WIRE_8 <= '1';
+SYNTHESIZED_WIRE_18 <= '1';
+
+
+
+M_ALTERA_SYNTHESIZED(0) <= A(0) AND B(0);
+
+
+SYNTHESIZED_WIRE_12 <= NOT(B(0) AND A(3));
+
+
+b2v_inst10 : ha
+PORT MAP(A => SYNTHESIZED_WIRE_0,
+		 B => SYNTHESIZED_WIRE_1,
+		 S => M_ALTERA_SYNTHESIZED(2),
+		 Carry => C2);
+
+
+b2v_inst11 : ha
+PORT MAP(A => SYNTHESIZED_WIRE_2,
+		 B => SYNTHESIZED_WIRE_3,
+		 S => M_ALTERA_SYNTHESIZED(3),
+		 Carry => C5);
+
+
+b2v_inst12 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_4,
+		 B => SYNTHESIZED_WIRE_5,
+		 Cin => C8,
+		 S => M_ALTERA_SYNTHESIZED(5),
+		 Carry => C10);
+
+
+
+b2v_inst14 : fa
+PORT MAP(A => C9,
+		 B => SYNTHESIZED_WIRE_6,
+		 Cin => C10,
+		 S => M_ALTERA_SYNTHESIZED(6),
+		 Carry => SYNTHESIZED_WIRE_7);
+
+
+b2v_inst15 : ha
+PORT MAP(A => SYNTHESIZED_WIRE_7,
+		 B => SYNTHESIZED_WIRE_8,
+		 S => M_ALTERA_SYNTHESIZED(7));
+
+
+
+SYNTHESIZED_WIRE_17 <= NOT(B(1) AND A(3));
+
+
+SYNTHESIZED_WIRE_23 <= A(1) AND B(0);
+
+
+SYNTHESIZED_WIRE_24 <= A(0) AND B(1);
+
+
+b2v_inst26 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_9,
+		 B => SYNTHESIZED_WIRE_10,
+		 Cin => SYNTHESIZED_WIRE_11,
+		 S => SYNTHESIZED_WIRE_0,
+		 Carry => C1);
+
+
+SYNTHESIZED_WIRE_9 <= A(2) AND B(0);
+
+
+SYNTHESIZED_WIRE_10 <= A(1) AND B(1);
+
+
+SYNTHESIZED_WIRE_1 <= A(0) AND B(2);
+
+
+SYNTHESIZED_WIRE_6 <= A(3) AND B(3);
+
+
+b2v_inst35 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_12,
+		 B => SYNTHESIZED_WIRE_13,
+		 Cin => C1,
+		 S => SYNTHESIZED_WIRE_14,
+		 Carry => C3);
+
+
+b2v_inst36 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_14,
+		 B => SYNTHESIZED_WIRE_15,
+		 Cin => C2,
+		 S => SYNTHESIZED_WIRE_2,
+		 Carry => C4);
+
+
+SYNTHESIZED_WIRE_13 <= A(2) AND B(1);
+
+
+SYNTHESIZED_WIRE_15 <= A(1) AND B(2);
+
+
+b2v_inst41 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_16,
+		 B => C6,
+		 Cin => C7,
+		 S => SYNTHESIZED_WIRE_4,
+		 Carry => C9);
+
+
+SYNTHESIZED_WIRE_3 <= NOT(B(3) AND A(0));
+
+
+SYNTHESIZED_WIRE_16 <= NOT(B(2) AND A(3));
+
+
+SYNTHESIZED_WIRE_22 <= NOT(B(3) AND A(1));
+
+
+SYNTHESIZED_WIRE_5 <= NOT(B(3) AND A(2));
+
+
+SYNTHESIZED_WIRE_20 <= A(2) AND B(2);
+
+
+b2v_inst54 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_17,
+		 B => SYNTHESIZED_WIRE_18,
+		 Cin => C3,
+		 S => SYNTHESIZED_WIRE_19,
+		 Carry => C6);
+
+
+b2v_inst55 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_19,
+		 B => SYNTHESIZED_WIRE_20,
+		 Cin => C4,
+		 S => SYNTHESIZED_WIRE_21,
+		 Carry => C7);
+
+
+b2v_inst57 : fa
+PORT MAP(A => SYNTHESIZED_WIRE_21,
+		 B => SYNTHESIZED_WIRE_22,
+		 Cin => C5,
+		 S => M_ALTERA_SYNTHESIZED(4),
+		 Carry => C8);
+
+
+b2v_inst9 : ha
+PORT MAP(A => SYNTHESIZED_WIRE_23,
+		 B => SYNTHESIZED_WIRE_24,
+		 S => M_ALTERA_SYNTHESIZED(1),
+		 Carry => SYNTHESIZED_WIRE_11);
+
+M <= M_ALTERA_SYNTHESIZED;
+
+END bdf_type;
